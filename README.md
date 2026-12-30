@@ -16,7 +16,7 @@ go install github.com/grafana/xk6/cmd/xk6@latest
 Then build the k6 binary:
 
 ```bash
-xk6 build --with github.com/oleiade/xk6-exec@latest
+xk6 build v2.4.0 --with github.com/oleiade/xk6-exec@latest
 ```
 
 This will result in a `k6` binary in the current directory.
