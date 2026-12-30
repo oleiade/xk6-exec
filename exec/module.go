@@ -78,8 +78,6 @@ func New() *RootModule {
 // NewModuleInstance implements the modules.Module interface and returns
 // a new instance for each VU.
 func (*RootModule) NewModuleInstance(vu modules.VU) modules.Instance {
-	vu.Runtime().SetFieldNameMapper(sobek.TagFieldNameMapper("js", true))
-
 	return &ModuleInstance{
 		vu:      vu,
 		Command: &Command{vu: vu},
@@ -158,7 +156,7 @@ func (mi *ModuleInstance) NewCmd(call sobek.ConstructorCall) *sobek.Object {
 
 // Command represents a command to be executed.
 type Command struct {
-	Name string
+	Name string `js:"-"`
 
 	args []string
 	env  map[string]string
